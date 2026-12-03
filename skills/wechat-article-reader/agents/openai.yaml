@@ -1,0 +1,5 @@
+interface:
+  display_name: "微信公众号正文读取"
+  short_description: "批量直读微信公众号长短链与表格里的原文并记录逐篇结果"
+  default_prompt: "用 $wechat-article-reader 读取这些公众号原文并核对正文。"
+
