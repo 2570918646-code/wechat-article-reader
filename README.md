@@ -1,21 +1,25 @@
 # 微信公众号正文读取
 
-一个给 Codex 用的 Skill。把公开微信公众号文章链接发给 Codex，就能提取正文并保存为 Markdown。支持单篇、链接清单，以及从 Excel 或 CSV 的链接列批量读取。
+一个让 Agent 识别微信公众号文章链接、读取公开文章正文的 Skill。
 
-## 安装到 Codex
+## 功能
 
-1. 克隆或下载这个仓库。
-2. 把 `skills/wechat-article-reader` 整个文件夹复制到项目的 `.agents/skills/`。需要在本机多个项目使用时，复制到用户目录下的 `.agents/skills/`。
-3. 在 Codex 中打开目标项目，发送下面的提示词，并粘贴完整原文链接。
+- **识别链接**：支持 `mp.weixin.qq.com` 的文章短链和带参数的原始长链。
+- **读取正文**：提取公开文章的标题和正文，保存为 Markdown。
+- **批量处理**：支持链接清单，也可以从 Excel 或 CSV 的链接列读取。批量结果会记录在 `manifest.json` 中。
+- **识别读取状态**：遇到仅含图片、已删除或需要微信验证的页面时，会返回对应状态。
+
+## 在 Agent 中使用
+
+1. 下载仓库，将 [`skills/wechat-article-reader`](skills/wechat-article-reader) 整个目录按所用 Agent 的方式导入。
+2. 在 Agent 中粘贴完整文章链接，也可以明确指定这个 Skill。
 
 ```text
-用 $wechat-article-reader 读取这篇微信公众号文章，核对标题和正文，把正文保存为 Markdown。
+请用 wechat-article-reader 读取这篇公众号文章，把正文保存为 Markdown。
 文章链接：<完整原文链接>
 ```
 
-需要 Node.js 22 或更新版本。读取 Excel、CSV 还需要 Python 3。遇到微信验证时，可在 Windows 上使用 Chrome 或 Edge 手动完成验证。图文贴、已删除或无法取得正文的文章会返回状态。批量读取会生成 `manifest.json`，记录逐条结果。
-
-更多用法见 [SKILL.md](skills/wechat-article-reader/SKILL.md)。
+适用于支持 Agent Skills 且能运行本地脚本的 Agent。需要 Node.js 22 或更新版本，读取 Excel 或 CSV 还需要 Python 3。更多用法见 [SKILL.md](skills/wechat-article-reader/SKILL.md)。
 
 ## 联系作者
 
